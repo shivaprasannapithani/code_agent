@@ -1,0 +1,9 @@
+Python is a high-level programming language.
+
+Lists are mutable.
+
+Tuples are immutable.
+
+Functions are created using def.
+
+FastAPI is built using Starlette.

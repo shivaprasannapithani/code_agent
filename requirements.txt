@@ -1,0 +1,55 @@
+# Core Framework
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+
+# Environment Variables
+python-dotenv==1.1.1
+
+# OpenAI
+openai==1.99.9
+
+# LangChain
+langchain==0.3.27
+langchain-core==0.3.74
+langchain-community==0.3.27
+langchain-openai==0.3.29
+langgraph==0.6.5
+
+# Vector Database
+chromadb==1.0.16
+
+# Embeddings
+sentence-transformers==5.1.0
+
+# Machine Learning
+torch
+transformers
+
+# Document Loaders
+pypdf==6.0.0
+unstructured==0.18.11
+beautifulsoup4==4.13.4
+lxml==6.0.0
+
+# Text Processing
+tiktoken==0.11.0
+
+# BM25
+rank-bm25==0.2.2
+
+# Data Handling
+numpy==2.3.2
+pandas==2.3.1
+
+# Validation
+pydantic==2.11.7
+
+# API Requests
+requests==2.32.4
+
+# Logging & Utilities
+rich==14.1.0
+tqdm==4.67.1
+
+# Development
+ipykernel==6.30.1

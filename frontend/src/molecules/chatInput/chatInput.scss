@@ -1,0 +1,20 @@
+.chat-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  max-width: 900px;
+
+  margin: 0 auto;
+
+  &__field {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .button {
+    min-width: 72px;
+    flex-shrink: 0;
+  }
+}

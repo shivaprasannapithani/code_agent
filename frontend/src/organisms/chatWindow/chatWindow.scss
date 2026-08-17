@@ -1,0 +1,81 @@
+.chat-window {
+  flex: 1;
+  width: 100%;
+
+  overflow-y: auto;
+
+  background: #0f1117;
+
+  scrollbar-width: thin;
+  scrollbar-color: #343a47 transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #343a47;
+    border-radius: 10px;
+  }
+
+  &__messages {
+    width: 100%;
+    padding: 20px 28px 40px;
+  }
+
+  &__empty {
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px;
+
+    text-align: center;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+
+    margin-bottom: 18px;
+
+    border-radius: 14px;
+
+    background: #20242f;
+    border: 1px solid #343a47;
+
+    color: #60a5fa;
+
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  &__empty h2 {
+    margin-bottom: 8px;
+
+    color: #f3f4f6;
+
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  &__empty p {
+    max-width: 420px;
+
+    color: #8b92a3;
+
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}

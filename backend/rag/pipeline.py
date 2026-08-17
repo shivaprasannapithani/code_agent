@@ -8,7 +8,7 @@ class RAGPipeline:
     def __init__(self):
         self.retriever = HybridRetriever()
 
-    def ask(self, question: str):
+    def ask(self, question: str, source_type=None):
 
         # Get chat history
         session_id = "default"
@@ -21,7 +21,10 @@ class RAGPipeline:
             history_text += f"{role}: {msg.content}\n"
 
         # Retrieve relevant documents
-        docs = self.retriever.hybrid_search(question)
+        docs = self.retriever.hybrid_search(
+            question,
+            source_type=source_type
+        )
 
         # Build context
         context = "\n\n".join(
@@ -34,15 +37,20 @@ class RAGPipeline:
 Previous Conversation:
 {history_text}
 
-----------------------------------------
+--------------------------------
 
-Relevant Documentation:
+Relevant Context:
 {context}
 
-----------------------------------------
+--------------------------------
 
 Current Question:
 {question}
+
+Instructions:
+- Answer using the provided context.
+- Do not invent information.
+- If the answer is not available in the context, say so clearly.
 
 Answer:
 """
@@ -56,7 +64,7 @@ Answer:
 
         return answer
 
-    def stream_ask(self, question: str):
+    def stream_ask(self, question: str, source_type=None):
 
         # Get chat history
         session_id = "default"
@@ -69,7 +77,10 @@ Answer:
             history_text += f"{role}: {msg.content}\n"
 
         # Retrieve relevant documents
-        docs = self.retriever.hybrid_search(question)
+        docs = self.retriever.hybrid_search(
+            question,
+            source_type=source_type
+        )
 
         # Build context
         context = "\n\n".join(
@@ -82,15 +93,20 @@ Answer:
 Previous Conversation:
 {history_text}
 
-----------------------------------------
+--------------------------------
 
-Relevant Documentation:
+Relevant Context:
 {context}
 
-----------------------------------------
+--------------------------------
 
 Current Question:
 {question}
+
+Instructions:
+- Answer using the provided context.
+- Do not invent information.
+- If the answer is not available in the context, say so clearly.
 
 Answer:
 """
@@ -98,9 +114,11 @@ Answer:
         full_answer = ""
 
         for token in stream_generate_code(prompt):
+
             full_answer += token
+
             yield token
 
-        # Save conversation after streaming finishes
+        # Save conversation after streaming
         history.add_user_message(question)
         history.add_ai_message(full_answer)

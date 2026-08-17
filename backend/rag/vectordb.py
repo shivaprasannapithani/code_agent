@@ -16,47 +16,76 @@ class VectorDatabase:
             embedding_function=self.embedding_model,
         )
 
+    # --------------------------------
+    # Build initial vector database
+    # --------------------------------
     def build(self):
 
         loader = DocumentLoader()
+
         documents = loader.load_documents()
 
         if not documents:
             print("No documents found in docs folder.")
-            return
+            return 0
 
         splitter = DocumentSplitter()
+
         chunks = splitter.split(documents)
 
         if not chunks:
             print("No chunks were created.")
-            return
-
-        self.vector_db.add_documents(chunks)
-
-        print(f"Successfully stored {len(chunks)} chunks.")
-
-    def add_documents(self, documents):
-
-        if not documents:
-            return 0
-
-        splitter = DocumentSplitter()
-        chunks = splitter.split(documents)
-
-        if not chunks:
             return 0
 
         self.vector_db.add_documents(chunks)
 
-        print(f"Added {len(chunks)} new chunks.")
+        print(
+            f"Successfully stored {len(chunks)} chunks."
+        )
 
         return len(chunks)
 
+    # --------------------------------
+    # Add new documents
+    # --------------------------------
+    def add_documents(self, documents):
+
+        if not documents:
+            print("No documents to add.")
+            return 0
+
+        splitter = DocumentSplitter()
+
+        chunks = splitter.split(documents)
+
+        if not chunks:
+            print("No chunks were created.")
+            return 0
+
+        # Metadata from DocumentLoader
+        # is preserved here.
+        self.vector_db.add_documents(chunks)
+
+        print(
+            f"Added {len(chunks)} new chunks."
+        )
+
+        return len(chunks)
+
+    # --------------------------------
+    # Get Vector Database
+    # --------------------------------
     def get_vector_db(self):
+
         return self.vector_db
 
 
+# --------------------------------
+# Run directly
+# --------------------------------
+
 if __name__ == "__main__":
+
     db = VectorDatabase()
+
     db.build()

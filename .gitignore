@@ -1,3 +1,5 @@
 backend/repos/
 venv/
 .env
+
+frontend/node_modules/

@@ -1,0 +1,281 @@
+.message-bubble {
+  display: flex;
+  gap: 12px;
+
+  width: 100%;
+  max-width: 900px;
+
+  margin: 0 auto;
+  padding: 18px 0;
+
+  &__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__role {
+    margin-bottom: 7px;
+
+    color: #9ca3af;
+
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  &__text {
+    color: #d1d5db;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+    p {
+      margin-bottom: 12px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    ul,
+    ol {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 4px 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 18px 0 10px;
+
+      color: #f3f4f6;
+    }
+
+    a {
+      color: #60a5fa;
+
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    blockquote {
+      margin: 12px 0;
+
+      padding-left: 14px;
+
+      border-left: 3px solid #3b82f6;
+
+      color: #9ca3af;
+    }
+  }
+
+  // =================================
+  // User
+  // =================================
+
+  &--user {
+    .message-bubble__avatar {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .message-bubble__text {
+      color: #f3f4f6;
+    }
+  }
+
+  // =================================
+  // Assistant
+  // =================================
+
+  &--assistant {
+    .message-bubble__avatar {
+      background: #20242f;
+
+      border: 1px solid #343a47;
+
+      color: #60a5fa;
+    }
+  }
+
+  // =================================
+  // Code Container
+  // =================================
+
+  .code-container {
+    position: relative;
+
+    margin: 16px 0;
+
+    overflow: hidden;
+
+    border: 1px solid #303642;
+    border-radius: 9px;
+
+    background: #0b0d12;
+  }
+
+  // =================================
+  // Code Header
+  // =================================
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 8px 12px;
+
+    background: #151821;
+
+    border-bottom: 1px solid #303642;
+  }
+
+  .code-language {
+    color: #8b92a3;
+
+    font-family:
+      "Fira Code",
+      "Cascadia Code",
+      Consolas,
+      monospace;
+
+    font-size: 11px;
+
+    text-transform: lowercase;
+  }
+
+  .code-copy-button {
+    padding: 5px 9px;
+
+    border: 1px solid #343a47;
+    border-radius: 5px;
+
+    background: #20242f;
+
+    color: #aeb5c3;
+
+    font-size: 11px;
+
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      background: #2a3040;
+      color: #ffffff;
+    }
+  }
+
+  // =================================
+  // Syntax Highlighter
+  // =================================
+
+  .code-block {
+    margin: 0 !important;
+
+    padding: 16px !important;
+
+    overflow-x: auto;
+
+    background: #0b0d12 !important;
+
+    font-family:
+      "Fira Code",
+      "Cascadia Code",
+      Consolas,
+      monospace !important;
+
+    font-size: 13px !important;
+
+    line-height: 1.6 !important;
+
+    scrollbar-width: thin;
+    scrollbar-color: #343a47 transparent;
+
+    &::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #343a47;
+      border-radius: 10px;
+    }
+  }
+
+  // =================================
+  // Inline Code
+  // =================================
+
+  .inline-code {
+    padding: 2px 6px;
+
+    border-radius: 4px;
+
+    background: #20242f;
+
+    color: #93c5fd;
+
+    font-family:
+      "Fira Code",
+      "Cascadia Code",
+      Consolas,
+      monospace;
+
+    font-size: 12px;
+  }
+
+  // =================================
+  // Streaming Cursor
+  // =================================
+
+  &__cursor {
+    display: inline-block;
+
+    margin-left: 2px;
+
+    color: #60a5fa;
+
+    animation: blink 0.8s infinite;
+  }
+}
+
+// =====================================
+// Cursor Animation
+// =====================================
+
+@keyframes blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  46%,
+  100% {
+    opacity: 0;
+  }
+}

@@ -1,6 +1,8 @@
 from google import genai
+from config import api_key
 
-client = genai.Client(api_key="AIzaSyCcJ61eFUXdMSrY5P8W-Ngj7PyvNwNuaIc")
+
+client = genai.Client(api_key=api_key)
 
 for model in client.models.list():
     print(model.name)

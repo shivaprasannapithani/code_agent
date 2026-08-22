@@ -3,8 +3,7 @@ from datetime import datetime, timedelta, timezone
 import jwt
 from pwdlib import PasswordHash
 
-
-SECRET_KEY = "change-this-secret-key"
+from config import SECRET_KEY
 
 ALGORITHM = "HS256"
 
